@@ -1,0 +1,47 @@
+<html lang="en"
+      xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="layout/main.html">
+
+
+<a th:href="@{/add-food}" class="btn btn-primary" layout:fragment="addFoodPageFragment">
+    NEW TASK
+</a>
+
+
+<table class="table" layout:fragment="foodsFragment">
+    <thead>
+    <tr>
+        <th scope="col">ID</th>
+        <th scope="col">NAME</th>
+        <th scope="col">CALORIES(cal)</th>
+        <th scope="col">AMOUNT</th>
+        <th scope="col">PRICE</th>
+        <th scope="col">EDIT</th>
+        <th scope="col">DELETE</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="food : ${foods}">
+        <th th:text="${food.id}"></th>
+        <td th:text="${food.name}"></td>
+        <td th:text="${food.calories}"></td>
+        <td th:text="${food.amounts}"></td>
+        <td th:text="${food.price}"></td>
+        <td>
+            <a th:href="@{'/edit-food/{id}'(id = ${food.id})}">
+                <button type="button">EDIT</button>
+            </a>
+        </td>
+        <td>
+            <form th:action="@{/delete-food}" method="post">
+                <input type="hidden" name="id" th:value="${food.id}">
+                <button type="submit">DELETE</button>
+            </form>
+        </td>
+    </tr>
+    </tbody>
+</table>
+
+
+</html>

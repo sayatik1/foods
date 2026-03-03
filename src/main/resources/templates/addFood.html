@@ -1,0 +1,29 @@
+<html lang="en" xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout" layout:decorate="layout/main.html">
+<div>
+    <form th:action="@{'/add-food'}" method="post" layout:fragment="addFoodFragment">
+        <div class="mb-3">
+            <label for="exampleFormControlInput1" class="form-label">NAME:</label>
+            <input type="text" class="form-control" id="exampleFormControlInput1" name="foodName" placeholder="food name:">
+        </div>
+        <div class="mb-3">
+            <label for="exampleFormControlInput1" class="form-label">CALORIES(cal):</label>
+            <input type="text" class="form-control" id="exampleFormControlInput2" name="foodCalories" placeholder="calories:">
+        </div>
+
+        <div class="mb-3">
+            <label for="exampleFormControlInput1" class="form-label">AMOUNT:</label>
+            <input type="text" class="form-control" id="exampleFormControlInput3" name="foodAmount" placeholder="amount:">
+        </div>
+
+        <div class="mb-3">
+            <label for="exampleFormControlInput1" class="form-label">PRICE(kzt):</label>
+            <input type="text" class="form-control" id="exampleFormControlInput4" rows="3" name="foodPrice" placeholder="price:">
+        </div>
+
+        <button type="submit" class="btn btn-success">ADD FOOD</button>
+        <a th:href="@{/foods}" class="btn btn-primary">
+            BACK
+        </a>
+    </form>
+</div>
+</html>

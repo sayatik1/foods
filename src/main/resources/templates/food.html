@@ -1,0 +1,54 @@
+<html lang="en"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="layout/main.html">
+
+<div class = "container" layout:fragment="updateFoodFragment">
+    <div class="row">
+        <div class="col-8 mx-auto">
+            <h3 class="mb-3">EDIT FOOD</h3>
+
+
+            <form th:action="@{/update-food}" method="post">
+
+                <input type="hidden" name="foodId" th:value="${foodById.id}"/>
+
+                <div class="mb-3">
+                    <label class="form-label">NAME:</label>
+                    <input type="text" class="form-control"
+                           name="foodName"
+                           th:value="${foodById.name}">
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">CALORIES(cal):</label>
+                    <input type="text" class="form-control"
+                           name="foodCalories"
+                           th:value="${foodById.calories}">
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">AMOUNT:</label>
+                    <input type="text" class="form-control"
+                           name="foodAmounts"
+                           th:value="${foodById.amounts}">
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">PRICE:</label>
+                    <input type="text" class="form-control"
+                           name="foodPrice"
+                           th:value="${foodById.price}">
+                </div>
+
+                <button class="btn btn-primaty" type="submit">SAVE</button>
+                <a th:href="@{/foods}" class="btn btn-primary">
+                    BACK
+                </a>
+            </form>
+        </div>
+    </div>
+</div>
+</html>
+
+
+</html>
