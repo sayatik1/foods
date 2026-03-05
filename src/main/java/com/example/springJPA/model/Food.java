@@ -28,4 +28,7 @@ public class Food {
 
     @Column(name = "price")
     private int price;
+
+    @ManyToOne(fetch = FetchType.EAGER)
+    private Manufacturer manufacturer;
 }

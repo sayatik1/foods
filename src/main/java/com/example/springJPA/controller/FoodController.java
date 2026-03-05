@@ -1,7 +1,9 @@
 package com.example.springJPA.controller;
 
 import com.example.springJPA.model.Food;
+import com.example.springJPA.model.Manufacturer;
 import com.example.springJPA.repository.FoodRepository;
+import com.example.springJPA.repository.ManufacturerRepository;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -13,13 +15,17 @@ import org.springframework.web.bind.annotation.RequestParam;
 public class FoodController {
 
     private final FoodRepository foodRepository;
+    private final ManufacturerRepository manufacturerRepository;
 
-    public FoodController(FoodRepository foodRepository){
+    public FoodController(FoodRepository foodRepository,ManufacturerRepository manufacturerRepository){
         this.foodRepository = foodRepository;
+        this.manufacturerRepository = manufacturerRepository;
     }
 
     @GetMapping("/add-food")
-    public String addFoodPage(){
+    public String addFoodPage(Model model){
+
+        model.addAttribute("countries",manufacturerRepository.findAll());
         return "addFood";
     }
 
@@ -27,14 +33,17 @@ public class FoodController {
     public String addFood(@RequestParam(name = "foodName") String name,
                           @RequestParam(name = "foodCalories") int calories,
                           @RequestParam(name = "foodAmount") int amount,
-                          @RequestParam(name = "foodPrice") int price){
+                          @RequestParam(name = "foodPrice") int price,
+                          @RequestParam(name = "countryId") Long id){
 
+        Manufacturer manufacturer = manufacturerRepository.findById(id).orElseThrow();
         Food food = Food
                 .builder()
                 .name(name)
                 .calories(calories)
                 .amounts(amount)
                 .price(price)
+                .manufacturer(manufacturer)
                 .build();
 
         foodRepository.save(food);
@@ -57,6 +66,8 @@ public class FoodController {
     @GetMapping("/edit-food/{id}")
     public String getById(@PathVariable(name = "id") Long id, Model model){
 
+        model.addAttribute("countries",manufacturerRepository.findAll());
+
         Food food = foodRepository.findById(id).orElse(null);
         if(food != null){
             model.addAttribute("foodById",food);
@@ -72,8 +83,10 @@ public class FoodController {
                              @RequestParam(name = "foodName") String name,
                              @RequestParam(name = "foodCalories") int calories,
                              @RequestParam(name = "foodAmounts") int amounts,
-                             @RequestParam(name = "foodPrice") int price){
+                             @RequestParam(name = "foodPrice") int price,
+                             @RequestParam(name = "countryId") Long countryId){
 
+        Manufacturer manufacturer = manufacturerRepository.findById(countryId).orElseThrow();
         Food food = foodRepository.findById(id).orElse(null);
 
         if(food != null){
@@ -84,6 +97,7 @@ public class FoodController {
                     .calories(calories)
                     .amounts(amounts)
                     .price(price)
+                    .manufacturer(manufacturer)
                     .build();
 
             foodRepository.save(food);

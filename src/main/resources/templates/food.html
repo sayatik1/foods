@@ -40,6 +40,13 @@
                            th:value="${foodById.price}">
                 </div>
 
+                <select name="countryId" class="form-select" aria-label="Default select example">
+                    <option th:each="country : ${countries}"
+                            th:value="${country.id}"
+                            th:text="${country.name}">
+                    </option>
+                </select>
+
                 <button class="btn btn-primaty" type="submit">SAVE</button>
                 <a th:href="@{/foods}" class="btn btn-primary">
                     BACK

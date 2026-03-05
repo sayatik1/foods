@@ -17,6 +17,7 @@
         <th scope="col">CALORIES(cal)</th>
         <th scope="col">AMOUNT</th>
         <th scope="col">PRICE</th>
+        <th scope="col">COUNTRIES</th>
         <th scope="col">EDIT</th>
         <th scope="col">DELETE</th>
     </tr>
@@ -28,6 +29,7 @@
         <td th:text="${food.calories}"></td>
         <td th:text="${food.amounts}"></td>
         <td th:text="${food.price}"></td>
+        <td th:text="${food.manufacturer.code}"></td>
         <td>
             <a th:href="@{'/edit-food/{id}'(id = ${food.id})}">
                 <button type="button">EDIT</button>
